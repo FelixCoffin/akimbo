@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* On the live site every page has its own URL (/work/…), so resolve relative files from the site root. */if(!/\/serve\//.test(location.pathname)&&location.protocol!=="file:"){document.write('<base href="/">');}</script>
+<script>/* Google Analytics 4: paste the Measurement ID (G-XXXXXXX) below. Page views fire on load and on every in-site page change. */
+window.AKIMBO_GA_ID = "G-560799416";
+(function(){var id=window.AKIMBO_GA_ID;if(!id||/X{4}/.test(id)||/\/serve\//.test(location.pathname))return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id,{send_page_view:false});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);window.akimboPageView=function(){gtag("event","page_view",{page_title:document.title,page_location:location.href,page_path:location.pathname});};})();</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -20,25 +23,22 @@
 <meta property="og:site_name" content="Akimbo Creative Haus">
 <meta property="og:title" content="Akimbo Creative Haus | Seattle + NYC">
 <meta property="og:description" content="Intentional human-led creative, production, and post that move people and brands forward. Seattle + NYC.">
-<meta property="og:image" content="https://akimbo.haus/assets/events-hero.jpg">
-<meta property="og:url" content="https://akimbo.haus/">
-<link rel="canonical" href="https://akimbo.haus/">
+<meta property="og:image" content="assets/events-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Akimbo Creative Haus","description":"Creative, production, and post studio in Seattle and New York.","email":"hello@akimbo.haus","sameAs":["https://www.instagram.com/akimbo.haus","https://www.linkedin.com/company/akimbo-creative-haus/","https://www.youtube.com/channel/UC1qu1Q1eGqZvmqEPxQEvocw"],"address":[{"@type":"PostalAddress","streetAddress":"5651 University Wy NE","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"},{"@type":"PostalAddress","streetAddress":"300 Kent Ave","addressLocality":"Brooklyn","addressRegion":"NY","addressCountry":"US"}]}</script>
 <script src="./ds-base.js"></script>
-<script crossorigin="anonymous" src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
 <script src="./work-data.js"></script>
 <script src="./events-data.js"></script>
 <script src="./image-slot.js"></script>
-<script type="text/babel" src="./v2/Shared.jsx?v=mwwxb39d"></script>
-<script src="./v2/projects-data.js?v=mwtnwldj"></script>
-<script type="text/babel" src="./v2/Work.jsx?v=mwv0hx4l"></script>
-<script type="text/babel" src="./v2/Project.jsx?v=mwpr2f76"></script>
-<script type="text/babel" src="./v2/Home.jsx"></script>
-<script type="text/babel" src="./v2/About.jsx"></script>
-<script type="text/babel" src="./v2/Contact.jsx?v=mwv0hx4l"></script>
-<script type="text/babel" src="./v2/WorkDetail.jsx"></script>
-<script type="text/babel" src="./v2/EventDetail.jsx"></script>
+<script src="./v2/build/Shared.js?v=mx3pdzin"></script>
+<script src="./v2/projects-data.js?v=mx3oobsj"></script>
+<script src="./v2/build/Work.js?v=mx3pdzin"></script>
+<script src="./v2/build/Project.js?v=mx3pdzin"></script>
+<script src="./v2/build/Home.js?v=mx3pdzin"></script>
+<script src="./v2/build/About.js?v=mx3pdzin"></script>
+<script src="./v2/build/Contact.js?v=mx3pdzin"></script>
+<script src="./v2/build/WorkDetail.js?v=mx3pdzin"></script>
+<script src="./v2/build/EventDetail.js?v=mx3pdzin"></script>
 <script src="./v2/app.js"></script>
 <style>
 /* V2: Caslon is always set italic, so the upright slots load the italic cuts too. */
@@ -75,11 +75,14 @@ html, body { margin: 0; background: #0F0E0D; }
 #v2-root a:hover { color: #F4F2EC; }
 #v2-root .v2-nav-link { font-family: var(--v2-serif); font-weight: 600; font-size: 22px; color: #F4F2EC; padding-bottom: 3px; border-bottom: 2px solid transparent; white-space: nowrap; transition: border-bottom-color .3s ease; }
 #v2-root .v2-nav-link:hover { border-bottom-color: #F4F2EC; }
+#v2-root a.v2-office:hover .v2-office-city { color: var(--v2-red); }
 #v2-root .v2-nav-link.v2-nav-on { border-bottom-color: var(--v2-red); }
 #v2-root .v2-logo span { transition: transform .25s ease; transform-origin: left center; }
 #v2-root .v2-logo:hover span { transform: scale(1.04); }
 #v2-root .v2-link { transition: opacity .2s ease; }
 #v2-root .v2-film-cue { transition: background-color .2s ease, border-color .2s ease; }
+#v2-root .v2-reel-name:hover { opacity: 0.8 !important; }
+#v2-root .v2-reel-name[aria-selected="true"]:hover { opacity: 1 !important; }
 #v2-root .v2-film-card:hover .v2-film-cue { background: var(--v2-red) !important; border-color: var(--v2-red) !important; }
 #v2-root .v2-link:hover { opacity: 0.6; }
 #v2-root .v2-pill { display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border: 1px solid rgba(244,242,236,0.9); border-radius: 999px; font-family: var(--v2-sans); font-weight: 500; font-size: 12px; letter-spacing: -0.05em; text-transform: uppercase; color: #F4F2EC; background: transparent; cursor: pointer; transition: background .2s ease, color .2s ease; }
@@ -206,9 +209,13 @@ html, body { margin: 0; background: #0F0E0D; }
   #v2-root section, #v2-root footer { padding-left: 20px !important; padding-right: 20px !important; }
   #v2-root [data-v2="connect"] { grid-template-columns: 1fr !important; }
   #v2-root [data-v2="pnext"] { padding: 22px 20px !important; }
-  #v2-root [data-v2="artistscroll"] > div { display: flex !important; flex-direction: column-reverse !important; align-items: center !important; justify-content: center !important; gap: 20px !important; padding-top: 80px !important; }
+  #v2-root [data-v2="artistscroll"] > div { display: flex !important; flex-direction: column-reverse !important; align-items: center !important; justify-content: center !important; gap: 20px !important; padding: 56px 20px !important; }
   #v2-root [data-v2="artistscroll-names"] { flex-direction: row !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px 14px !important; }
-  #v2-root [data-v2="artistscroll-names"] > div { font-size: 18px !important; }
+  #v2-root [data-v2="artistscroll-names"] > button { font-size: 18px !important; text-align: center !important; }
+  #v2-root [data-v2="film-cap"] { flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; left: 10px !important; right: 10px !important; bottom: 10px !important; }
+  #v2-root [data-v2="film-cap"] > div { font-size: 18px !important; }
+  #v2-root [data-v2="film-cap"] .v2-film-cue { font-size: 10px !important; padding: 5px 9px !important; }
+  #v2-root [data-v2="laptop"] { width: 92% !important; }
   #v2-root [data-v2="scu-hero"] { height: 74vh !important; }
   #v2-root [data-wc-hero] { height: 72vh !important; }
   #v2-root [data-scu-main] img { transform: scale(1.45) translateX(9%) !important; transform-origin: 47% 12% !important; object-position: 47% 0% !important; }

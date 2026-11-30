@@ -56,10 +56,10 @@
         var abs = function (u) { try { return new URL(u, location.origin + "/").href; } catch (e) { return u; } };
         var title = SITE + " | Seattle + NYC", desc = DEF_DESC, img = DEF_IMG;
         var work = (window.V2_WORK || []).find(function (w) { return w.id === route.id; });
-        if (route.name === "work") { title = "Work | " + SITE; desc = "Commercials, brand films, music, events and campaigns from Akimbo Creative Haus. Seattle + NYC."; }
-        else if (route.name === "about") { title = "About | " + SITE; desc = "Akimbo was founded on the premise that caring deeply about the work breeds the best results. A Seattle + NYC creative production studio."; }
-        else if (route.name === "contact") { title = "Contact | " + SITE; desc = "Got something big coming up? Start a project or schedule a meeting with Akimbo Creative Haus in Seattle and New York."; }
-        else if (route.name === "partners") { title = "Partners | " + SITE; }
+        if (route.name === "work") { title = "Work | Akimbo Creative Haus"; desc = "Brand films, campaigns, music videos and design from Akimbo. See our work with T-Mobile, Macklemore, W Seattle and more."; }
+        else if (route.name === "about") { title = "About Akimbo | Creative Haus in Seattle & New York"; desc = "Akimbo is a full-service creative haus for creative direction, production, 3D and design. Meet the founders behind the brand films, campaigns and culture-driven work."; }
+        else if (route.name === "contact") { title = "Contact Akimbo | Start a Project"; desc = "Have a project in mind? Tell us about it or book a call with the Akimbo team. Creative direction, production, 3D and design for brands that want to stand out."; }
+        else if (route.name === "partners") { title = "Partner With Akimbo | Agencies, Talent & Contractors"; desc = "Agencies, media buyers, developers, product designers, directors, editors and crew: join the Akimbo network and tell us how you'd like to collaborate."; }
         else if (route.name === "book") { title = "Schedule a meeting | " + SITE; desc = "Pick a time to talk through your project with the Akimbo team."; }
         else if (route.name === "project") {
           var pr = (window.V2_PROJECTS || {})[route.id] || {};
@@ -81,6 +81,7 @@
         }
         var url = location.origin + location.pathname;
         document.title = title;
+        setTimeout(function () { if (window.akimboPageView) window.akimboPageView(); }, 0);
         var set = function (attr, key, val) { var el = document.head.querySelector("meta[" + attr + '="' + key + '"]'); if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); } el.setAttribute("content", val); };
         set("name", "description", desc);
         set("property", "og:type", "website"); set("property", "og:site_name", SITE);
