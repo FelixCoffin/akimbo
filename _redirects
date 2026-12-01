@@ -1,0 +1,3 @@
+# Netlify: send every page URL (/, /work, /work/sound-credit-union, ...) to the site.
+# Real files (images, videos, scripts) are served first, so this only catches page paths.
+/*    /index.html    200
